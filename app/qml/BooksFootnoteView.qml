@@ -45,8 +45,9 @@ Rectangle {
     anchors.fill: parent
     color: Theme.rgba(Theme.highlightDimmerColor, 0.9)
 
+    readonly property bool isPortrait: height >= width
     readonly property real footnoteX: Math.round((root.width-footnoteItem.width)/2)
-    readonly property real footnoteY: Theme.paddingMedium
+    readonly property real footnoteY: (isPortrait ? Books.topNotchHeight : 0) + Theme.paddingMedium
 
     Behavior on opacity { FadeAnimation {} }
 

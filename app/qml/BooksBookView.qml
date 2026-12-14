@@ -369,6 +369,7 @@ Item {
                 top: parent.top
                 left: parent.left
                 right: parent.right
+                topMargin: isPortrait ? Books.topNotchHeight : 0
             }
             leftMargin: bookModel.leftMargin
             rightMargin: bookModel.rightMargin

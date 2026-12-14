@@ -34,6 +34,8 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
 
+import "Books.js" as Books
+
 Rectangle {
     id: root
 
@@ -55,7 +57,7 @@ Rectangle {
         spacing: Theme.paddingMedium
         anchors {
             top: parent.top
-            topMargin: Theme.paddingLarge*2
+            topMargin: (landscape ? 0 : Books.topNotchHeight) + Theme.paddingLarge*2
             left: parent.left
             leftMargin: Theme.horizontalPageMargin
         }
