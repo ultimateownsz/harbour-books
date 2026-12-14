@@ -1,0 +1,27 @@
+name: Build RPM
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    name: Build aarch64 RPM
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - id: build
+        uses: R1tschY/sailfish-build-rpm@v1
+        with:
+          arch: 'aarch64'
+          release: '5.2.0.22'
+          fix-version: true
+
+      - name: Attach RPM to release
+        uses: softprops/action-gh-release@v1
+        with:
+          files: RPMS/*.rpm
