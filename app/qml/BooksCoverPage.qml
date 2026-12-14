@@ -43,6 +43,28 @@ CoverBackground {
 
     readonly property bool _haveBook: book ? true : false
 
+    // Multiplies the cover image with the ambience color, so that the
+    // cover tile blends with the other home screen tiles instead of
+    // standing out in full color. White areas take the ambience color,
+    // dark areas stay dark.
+    Component {
+        id: ambienceFilter
+
+        ShaderEffect {
+            property color tint: Theme.primaryColor
+            fragmentShader: "
+                uniform sampler2D source;
+                uniform lowp vec4 tint;
+                uniform lowp float qt_Opacity;
+                varying highp vec2 qt_TexCoord0;
+                void main() {
+                    lowp vec4 img = texture2D(source, qt_TexCoord0) * qt_Opacity;
+                    gl_FragColor = vec4(img.rgb * tint.rgb, img.a);
+                }
+            "
+        }
+    }
+
     CoverModel {
         id: coverModel
         source: shelf
@@ -62,6 +84,8 @@ CoverBackground {
             height: grid.cellHeight
             borderWidth: 0
             mode: BookCover.Stretch
+            layer.enabled: true
+            layer.effect: ambienceFilter
         }
     }
 
@@ -97,6 +121,8 @@ CoverBackground {
         book: root.book ? root.book : null
         defaultCover: "images/default-cover.jpg"
         mode: BookCover.Fill
+        layer.enabled: true
+        layer.effect: ambienceFilter
     }
 
     BooksTitleText {
